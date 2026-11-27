@@ -149,26 +149,6 @@ The full reasoning is in [`docs/decisions.md`](docs/decisions.md). The main trad
 
 Security: [threat model (STRIDE)](docs/threat-model.md) · [OWASP ASVS L1 check](docs/asvs-l1.md).
 Accessibility: [WCAG 2.2 notes](docs/accessibility.md).
-
-## Deploy (Vercel)
-
-Vercel runs the website; the database is a free Postgres from **Neon**, added through Vercel.
-
-1. On [vercel.com](https://vercel.com), sign in with GitHub. Choose **Add New → Project**, import
-   this repository, and click **Deploy**. (The first deploy shows an error page until step 3 is done.)
-2. In the project, open **Storage → Create Database → Neon (Postgres)**, then connect it to the
-   project. Vercel adds `DATABASE_URL` to the project's settings.
-3. Under **Settings → Environment Variables**, add `DJANGO_SECRET_KEY` (any long random text) and
-   `CRON_SECRET` (any random text).
-4. Copy the database's connection string (Storage → your database → **.env.local** tab →
-   `DATABASE_URL`), then, on your computer, with Docker running:
-
-   ```bash
-   sh scripts/publish_db.sh "paste-the-connection-string-here"
-   ```
-
-   That builds the wards, categories, demo accounts and replayed reports locally and copies them to
-   Neon. The demo accounts get the `DEMO_PASSWORD` from your local `.env`.
 5. **Deployments → Redeploy**. Open the `….vercel.app` address and sign in.
 
 To publish later code changes, push to GitHub (Vercel redeploys by itself). If a change adds
